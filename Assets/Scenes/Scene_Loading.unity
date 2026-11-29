@@ -395,7 +395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4283562651830428226, guid: 4933a25b43e9809419c8dae45d96d63a, type: 3}
       propertyPath: m_Name
-      value: Prefab_Auudio_Manager
+      value: Prefab_Audio_Manager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -513,6 +513,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1898867443}
     m_Modifications:
+    - target: {fileID: 47596067077981428, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 47596067077981428, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2192749051863744274, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2192749051863744274, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4595691785692548680, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
       propertyPath: m_Name
       value: Loading
@@ -595,6 +611,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4835576503603241221, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5472699759571247758, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5472699759571247758, guid: 45ea9ead22e2cc642a65bb716bd02913, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

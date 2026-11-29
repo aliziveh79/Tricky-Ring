@@ -169,7 +169,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4283562651830428226, guid: 4933a25b43e9809419c8dae45d96d63a, type: 3}
       propertyPath: m_Name
-      value: Prefab_Auudio_Manager
+      value: Prefab_Audio_Manager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
