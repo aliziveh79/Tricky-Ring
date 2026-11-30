@@ -1,4 +1,5 @@
 using ScriptableObjects.Services;
+using System;
 using UnityEngine;
 
 namespace WalletManager
@@ -9,6 +10,8 @@ namespace WalletManager
         //TODO: We should use a better pattern(like Service Locator) later on.
 
         public static WalletManager Instance;
+
+        public Action<int> OnBalanceChanged;
 
         public int Balance
         {
@@ -64,6 +67,7 @@ namespace WalletManager
         private void saveWallet()
         {
             PlayerPrefsSaveService.Main.SaveInt("WalletBalance", _balance);
+            OnBalanceChanged?.Invoke(_balance);
         }
     }
 }
