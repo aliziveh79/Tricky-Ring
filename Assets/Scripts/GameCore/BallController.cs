@@ -142,6 +142,8 @@ namespace GameCore
                 if (_spriteRenderer)
                     _spriteRenderer.color = _firstColor;
 
+                WalletManager.WalletManager.Instance.TopUp(_score);
+
                 Reset();
             });
         }
