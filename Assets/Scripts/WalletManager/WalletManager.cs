@@ -10,6 +10,13 @@ namespace WalletManager
 
         public static WalletManager Instance;
 
+        public int Balance
+        {
+            get
+            {
+                return _balance;
+            }
+        }
         private int _balance = 0;
 
         private void Awake()
@@ -39,7 +46,7 @@ namespace WalletManager
 
         public void Spend(int amount)
         {
-            if(amount > _balance)
+            if (amount > _balance)
             {
                 //TODO: SFX
                 //TODO: Publish an event
