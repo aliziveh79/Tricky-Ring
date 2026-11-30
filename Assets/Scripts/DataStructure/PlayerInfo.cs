@@ -6,6 +6,7 @@ namespace DataStructure
         public string name;
         public int rank;
         public int score;
+        public int walletBalance;
         public bool isUser;
     }
 }
