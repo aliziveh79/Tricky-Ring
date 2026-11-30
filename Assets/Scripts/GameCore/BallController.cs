@@ -90,6 +90,17 @@ namespace GameCore
             transform.position = center.position + new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0) * radius;
         }
 
+        private void Reset()
+        {
+            angle = 0f;
+            radius = outsideRadius * transform.parent.localScale.x;
+            transform.localScale = _firstLocalScale;
+            isInside = false;
+            canMove = false;
+            speed = _firstSpeed;
+            _score = 0;
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (!canMove)
@@ -130,14 +141,8 @@ namespace GameCore
                 
                 if (_spriteRenderer)
                     _spriteRenderer.color = _firstColor;
-                
-                angle = 0f;
-                radius = outsideRadius* transform.parent.localScale.x;
-                transform.localScale = _firstLocalScale;
-                isInside = false;
-                canMove = false;
-                speed = _firstSpeed;
-                _score = 0;
+
+                Reset();
             });
         }
     }
