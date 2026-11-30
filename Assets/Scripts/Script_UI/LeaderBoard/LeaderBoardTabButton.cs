@@ -54,7 +54,7 @@ namespace UI
             Animate(isActive);
             
             if (isActive)
-                transform.SetAsLastSibling();
+                BringToFront();
         }
 
 
@@ -65,5 +65,9 @@ namespace UI
             buttonImage.DOColor(isActive ? activeButtonColor : inactiveButtonColor, 0.1f);
         }
         
+        private void BringToFront()
+        {
+            transform.SetAsLastSibling();
+        }
     }
 }
