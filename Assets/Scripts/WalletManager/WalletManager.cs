@@ -11,7 +11,8 @@ namespace WalletManager
 
         public static WalletManager Instance;
 
-        public Action<int> OnBalanceChanged;
+        public event Action<int> OnBalanceChanged;
+        public event Action OnNotEnoughMoney;
 
         public int Balance
         {
@@ -44,7 +45,6 @@ namespace WalletManager
             _balance += amount;
             saveWallet();
             //TODO: SFX sound
-            //TODO: Publish an eevent
         }
 
         public void Spend(int amount)
@@ -52,7 +52,7 @@ namespace WalletManager
             if (amount > _balance)
             {
                 //TODO: SFX
-                //TODO: Publish an event
+                OnNotEnoughMoney?.Invoke();
                 return;
             }
             _balance -= amount;
