@@ -8,7 +8,7 @@ namespace ScriptableObjects.GameEvents
 [CreateAssetMenu(menuName = "GameEvents/NullEvent")]
     public class NullEvent : ScriptableObject
     {
-        public Action OnEventRaised;
+        public event Action OnEventRaised;
         public void Raise()
         {
             OnEventRaised?.Invoke();
