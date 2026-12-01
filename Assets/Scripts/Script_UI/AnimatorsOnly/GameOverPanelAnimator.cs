@@ -17,6 +17,7 @@ namespace UI
         [SerializeField] private GameObject gameOverPanel;
         [SerializeField] private TextMeshProUGUI playerNameText;
         [SerializeField] private TextMeshProUGUI scoreText;
+        [SerializeField] private TextMeshProUGUI coinsText;
         [SerializeField] private TextMeshProUGUI highScoreText;
 
         [SerializeField] private GameObject resetButton;
@@ -29,6 +30,7 @@ namespace UI
 
         private Vector3 playerNameStartPos;
         private Vector3 scoreStartPos;
+        private Vector3 coinsStartPos;
         private Vector3 highScoreStartPos;
 
         private Vector3 resetButtonStartPos;
@@ -39,6 +41,7 @@ namespace UI
         {
             if (playerNameText) playerNameStartPos = playerNameText.transform.position;
             if (scoreText) scoreStartPos = scoreText.transform.position;
+            if (coinsText) coinsStartPos = coinsText.transform.position;
             if (highScoreText) highScoreStartPos = highScoreText.transform.position;
 
             if (resetButton) resetButtonStartPos = resetButton.transform.position;
@@ -78,6 +81,7 @@ namespace UI
             gameOverPanel.SetActive(true);
             if (playerNameText) playerNameText.transform.position = playerNameStartPos + Vector3.up * 1500;
             if (scoreText) scoreText.transform.position = scoreStartPos + Vector3.up * 1500;
+            if (coinsText) coinsText.transform.position = coinsStartPos + Vector3.up * 1500;
             if (highScoreText) highScoreText.transform.position = highScoreStartPos + Vector3.up * 1500;
 
             if (resetButton) resetButton.transform.position = resetButtonStartPos + Vector3.down * 1500;
@@ -91,6 +95,8 @@ namespace UI
                 seq.Append(playerNameText.transform.DOMoveY(playerNameStartPos.y, moveDuration));
             if (scoreText)
                 seq.Join(scoreText.transform.DOMoveY(scoreStartPos.y, moveDuration).SetDelay(staggerDelay));
+            if (coinsText)
+                seq.Join(coinsText.transform.DOMoveY(coinsStartPos.y, moveDuration).SetDelay(staggerDelay));
             if (highScoreText)
                 seq.Join(highScoreText.transform.DOMoveY(highScoreStartPos.y, moveDuration).SetDelay(staggerDelay * 2));
 
@@ -115,6 +121,8 @@ namespace UI
                 seq.Append(playerNameText.transform.DOMoveY(playerNameStartPos.y + 1500, moveDuration).SetEase(Ease.InCubic));
             if (scoreText)
                 seq.Join(scoreText.transform.DOMoveY(scoreStartPos.y + 1500, moveDuration).SetEase(Ease.InCubic));
+            if (coinsText)
+                seq.Join(coinsText.transform.DOMoveY(coinsStartPos.y + 1500, moveDuration).SetEase(Ease.InCubic));
             if (highScoreText)
                 seq.Join(highScoreText.transform.DOMoveY(highScoreStartPos.y + 1500, moveDuration).SetEase(Ease.InCubic));
             if (resetButton)
