@@ -23,6 +23,8 @@ namespace Data
             }
         }
 
+        public event Action OnShopDataLoaded;
+
         private static string filePath => Path.Combine(Application.persistentDataPath, "shop.json");
         private static string apiUrl => "https://something.paeezan.ir";
 
@@ -33,8 +35,6 @@ namespace Data
 
         [SerializeField]
         private uint serializationVersion = 1;  // add version to every json file for backward campability
-
-        private event Action OnShopDataLoaded;
 
         private void Awake()
         {
