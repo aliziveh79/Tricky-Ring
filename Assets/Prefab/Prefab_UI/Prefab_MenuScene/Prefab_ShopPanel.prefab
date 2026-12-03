@@ -519,6 +519,7 @@ GameObject:
   - component: {fileID: 1157215681398812944}
   - component: {fileID: 5986857342419968971}
   - component: {fileID: 3443593280988220553}
+  - component: {fileID: 6651681199530531529}
   m_Layer: 5
   m_Name: Prefab_ShopPanel
   m_TagString: Untagged
@@ -600,6 +601,20 @@ MonoBehaviour:
   onTabSelected: {fileID: 11400000, guid: 9a5580d30853fb049b2bcd0fcb16b4bf, type: 2}
   animDuration: 0.4
   swipeThreshold: 50
+--- !u!114 &6651681199530531529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7399853832703198800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 689ba35b97145a34e84ac4cdfa2e1994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  source: 0
+  serializationVersion: 1
 --- !u!1 &7560488680094663584
 GameObject:
   m_ObjectHideFlags: 0
