@@ -630,7 +630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabItemButton: {fileID: 4717092791970080557, guid: ae56432424e692d45a5f1840e9894efd, type: 3}
-  prefabCategoryButton: {fileID: 0}
+  prefabCategoryButton: {fileID: 4717092791970080557, guid: cdc8a08dc99d6a4489c057a2c8769102, type: 3}
   categoryPanelContent: {fileID: 950753606834088595}
   shopContent: {fileID: 2248323398093498372}
   onShopDataLoaded: {fileID: 11400000, guid: 9570e777fc4cdf94f8dfc698942c789d, type: 2}
