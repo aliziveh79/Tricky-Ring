@@ -8,6 +8,12 @@ namespace Data
     {
         public static ShopDataManager Instance { get; private set; }
 
+        public enum DataSource
+        {
+            File,
+            HttpApi
+        }
+
         public ShopData CurrentShopData
         {
             get
@@ -21,17 +27,11 @@ namespace Data
 
         private ShopData _shopData;
 
-        public enum DataSource
-        {
-            File,
-            HttpApi
-        }
-
         [SerializeField]
         private DataSource source;
 
         [SerializeField]
-        uint serializationVersion = 1;  // add version to every json file for backward campability
+        private uint serializationVersion = 1;  // add version to every json file for backward campability
 
         private void Awake()
         {
@@ -69,6 +69,11 @@ namespace Data
 
         private void migrateOlderVersions()
         {
+            if(_shopData.Version == serializationVersion)
+            {
+                return; // no migration needed
+            }
+
             switch (_shopData.Version)
             {
                 case 1:
