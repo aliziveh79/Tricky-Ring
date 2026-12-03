@@ -15,9 +15,9 @@ public class ShopItemButton : MonoBehaviour
     private StringEvent onShopItemClicked;
 
     private string _itemName;
-    private string _itemCost;
+    private int _itemCost;
 
-    public void Init(string itemName, string itemCost)
+    public void Init(string itemName, int itemCost)
     {
         _itemName = itemName;
         _itemCost = itemCost;
@@ -32,7 +32,7 @@ public class ShopItemButton : MonoBehaviour
         itemNameText.text = _itemName;
         itemNameText.resizeTextForBestFit = true;
 
-        itemCostText.text = _itemCost;
+        itemCostText.text = _itemCost.ToString();
     }
 
     private void onClick()
