@@ -1,10 +1,7 @@
 using Data;
-using DataStructure;
 using ScriptableObjects.GameEvents;
 using System.Collections.Generic;
-using UI;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ShopUIManager : MonoBehaviour
 {
