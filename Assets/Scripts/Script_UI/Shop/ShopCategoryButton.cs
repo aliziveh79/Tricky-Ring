@@ -24,7 +24,6 @@ public class ShopCategoryButton : MonoBehaviour
     private void updateUI()
     {
         categoryNameText.text = _categoryName;
-        categoryNameText.resizeTextForBestFit = true;
     }
 
     private void onClick()
