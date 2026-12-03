@@ -1,4 +1,6 @@
 using DataStructure;
+using ScriptableObjects.GameEvents;
+using System;
 using System.IO;
 using UnityEngine;
 
@@ -33,6 +35,8 @@ namespace Data
         [SerializeField]
         private uint serializationVersion = 1;  // add version to every json file for backward campability
 
+        private event Action OnShopDataLoaded;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -53,6 +57,8 @@ namespace Data
         {
             _shopData = (source == DataSource.File ? loadDataFromFile() : loadDataFromServer());
             migrateOlderVersions();
+
+            OnShopDataLoaded?.Invoke();
         }
 
         private ShopData loadDataFromFile()
