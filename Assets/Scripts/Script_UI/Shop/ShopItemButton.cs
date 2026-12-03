@@ -30,9 +30,7 @@ public class ShopItemButton : MonoBehaviour
     private void updateUI()
     {
         itemNameText.text = _itemName;
-        itemNameText.resizeTextForBestFit = true;
-
-        itemCostText.text = _itemCost.ToString();
+        itemCostText.text = _itemCost.ToString("N0");
     }
 
     private void onClick()
