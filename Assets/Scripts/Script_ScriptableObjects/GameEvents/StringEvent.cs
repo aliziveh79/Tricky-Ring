@@ -4,7 +4,7 @@ using NaughtyAttributes;
 
 namespace ScriptableObjects.GameEvents
 {
-    [CreateAssetMenu(menuName = "GameEvents/IntEvent")]
+    [CreateAssetMenu(menuName = "GameEvents/StringEvent")]
     public class StringEvent : ScriptableObject
     {
         public event Action<string> OnEventRaised;
