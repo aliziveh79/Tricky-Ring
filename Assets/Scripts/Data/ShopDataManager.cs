@@ -1,4 +1,5 @@
 using DataStructure;
+using ScriptableObjects.GameEvents;
 using System;
 using System.IO;
 using UnityEngine;
@@ -7,8 +8,7 @@ namespace Data
 {
     public class ShopDataManager : MonoBehaviour
     {
-        public static ShopDataManager Instance { get; private set; }
-
+        public static ShopDataManager Instance {  get; private set; }
         public enum DataSource
         {
             File,
@@ -23,12 +23,13 @@ namespace Data
             }
         }
 
-        public event Action OnShopDataLoaded;
-
         private static string filePath => Path.Combine(Application.persistentDataPath, "shop.json");
         private static string apiUrl => "https://something.paeezan.ir";
 
         private ShopData _shopData;
+
+        [SerializeField]
+        private NullEvent onShopDataLoaded;
 
         [SerializeField]
         private DataSource source;
@@ -58,7 +59,7 @@ namespace Data
             _shopData = (source == DataSource.File ? loadDataFromFile() : loadDataFromServer());
             migrateOlderVersions();
 
-            OnShopDataLoaded?.Invoke();
+            onShopDataLoaded.Raise();
         }
 
         private ShopData loadDataFromFile()
@@ -75,7 +76,7 @@ namespace Data
 
         private void migrateOlderVersions()
         {
-            if(_shopData.Version == serializationVersion)
+            if (_shopData.Version == serializationVersion)
             {
                 return; // no migration needed
             }
