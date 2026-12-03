@@ -53,6 +53,7 @@ namespace Data
             loadData();
         }
 
+        // TODO: we need make loadData Async (or IEnumerator) later
         private void loadData()
         {
             _shopData = (source == DataSource.File ? loadDataFromFile() : loadDataFromServer());
