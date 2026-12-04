@@ -47,16 +47,17 @@ namespace WalletManager
             //TODO: SFX sound
         }
 
-        public void Spend(int amount)
+        public bool Spend(int amount)
         {
             if (amount > _balance)
             {
                 //TODO: SFX
                 OnNotEnoughMoney?.Invoke();
-                return;
+                return false;
             }
             _balance -= amount;
             saveWallet();
+            return true;
         }
 
         private void loadWallet()
