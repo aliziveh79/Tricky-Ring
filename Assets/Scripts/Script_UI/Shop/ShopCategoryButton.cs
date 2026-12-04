@@ -2,32 +2,36 @@ using ScriptableObjects.GameEvents;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ShopCategoryButton : MonoBehaviour
+namespace UI
 {
-    [SerializeField]
-    private Text categoryNameText;
-
-    [SerializeField]
-    private StringEvent onShopCategoryClicked;
-
-    private string _categoryName;
-
-    public void Init(string categoryName)
+    public class ShopCategoryButton : MonoBehaviour
     {
-        _categoryName = categoryName;
+        [SerializeField]
+        private Text categoryNameText;
 
-        updateUI();
+        [SerializeField]
+        private StringEvent onShopCategoryClicked;
 
-        GetComponent<Button>().onClick.AddListener(onClick);
+        private string _categoryName;
+
+        public void Init(string categoryName)
+        {
+            _categoryName = categoryName;
+
+            updateUI();
+
+            GetComponent<Button>().onClick.AddListener(onClick);
+        }
+
+        private void updateUI()
+        {
+            categoryNameText.text = _categoryName;
+        }
+
+        private void onClick()
+        {
+            onShopCategoryClicked.Raise(_categoryName);
+        }
     }
 
-    private void updateUI()
-    {
-        categoryNameText.text = _categoryName;
-    }
-
-    private void onClick()
-    {
-        onShopCategoryClicked.Raise(_categoryName);
-    }
 }

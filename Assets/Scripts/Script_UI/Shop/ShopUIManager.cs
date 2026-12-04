@@ -3,57 +3,61 @@ using ScriptableObjects.GameEvents;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ShopUIManager : MonoBehaviour
+namespace UI
 {
-    [SerializeField]
-    private GameObject prefabItemButton;
-    [SerializeField]
-    private GameObject prefabCategoryButton;
-    [SerializeField]
-    private Transform categoryPanelContent;
-    [SerializeField]
-    private Transform shopContent;
 
-    [SerializeField]
-    private NullEvent onShopDataLoaded;
-
-    private HashSet<string> _categories = new();
-
-    private void OnEnable()
+    public class ShopUIManager : MonoBehaviour
     {
-        onShopDataLoaded.OnEventRaised += onShopDataLoad;
-    }
+        [SerializeField]
+        private GameObject prefabItemButton;
+        [SerializeField]
+        private GameObject prefabCategoryButton;
+        [SerializeField]
+        private Transform categoryPanelContent;
+        [SerializeField]
+        private Transform shopContent;
 
-    private void OnDisable()
-    {
-        onShopDataLoaded.OnEventRaised -= onShopDataLoad;
-    }
+        [SerializeField]
+        private NullEvent onShopDataLoaded;
 
-    private void onShopDataLoad()
-    {
-        // TODO: This method has the potential to generate significant garbage.
-        // Since it is only executed once, we can tolerate this for now.
-        // However, it should be optimized in the future.
+        private HashSet<string> _categories = new();
 
-        var data = ShopDataManager.Instance.CurrentShopData;
-
-        _categories.Clear();
-        for (int i = 0; i < data.Items.Length; i++)
+        private void OnEnable()
         {
-            var itemData = data.Items[i];
-
-            GameObject itemButtonObj = Instantiate(prefabItemButton, shopContent);
-            ShopItemButton itemButton = itemButtonObj.GetComponent<ShopItemButton>();
-            itemButton.Init(itemData);
-
-            _categories.Add(itemData.Category);
+            onShopDataLoaded.OnEventRaised += onShopDataLoad;
         }
 
-        foreach (string categoryName in _categories)
+        private void OnDisable()
         {
-            GameObject categoryButtonObj = Instantiate(prefabCategoryButton, categoryPanelContent);
-            ShopCategoryButton categoryButton = categoryButtonObj.GetComponent<ShopCategoryButton>();
-            categoryButton.Init(categoryName);
+            onShopDataLoaded.OnEventRaised -= onShopDataLoad;
+        }
+
+        private void onShopDataLoad()
+        {
+            // TODO: This method has the potential to generate significant garbage.
+            // Since it is only executed once, we can tolerate this for now.
+            // However, it should be optimized in the future.
+
+            var data = ShopDataManager.Instance.CurrentShopData;
+
+            _categories.Clear();
+            for (int i = 0; i < data.Items.Length; i++)
+            {
+                var itemData = data.Items[i];
+
+                GameObject itemButtonObj = Instantiate(prefabItemButton, shopContent);
+                ShopItemButton itemButton = itemButtonObj.GetComponent<ShopItemButton>();
+                itemButton.Init(itemData);
+
+                _categories.Add(itemData.Category);
+            }
+
+            foreach (string categoryName in _categories)
+            {
+                GameObject categoryButtonObj = Instantiate(prefabCategoryButton, categoryPanelContent);
+                ShopCategoryButton categoryButton = categoryButtonObj.GetComponent<ShopCategoryButton>();
+                categoryButton.Init(categoryName);
+            }
         }
     }
 }
