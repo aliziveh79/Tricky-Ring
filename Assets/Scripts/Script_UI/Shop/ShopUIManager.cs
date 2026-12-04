@@ -44,7 +44,7 @@ public class ShopUIManager : MonoBehaviour
 
             GameObject itemButtonObj = Instantiate(prefabItemButton, shopContent);
             ShopItemButton itemButton = itemButtonObj.GetComponent<ShopItemButton>();
-            itemButton.Init(itemData.ItemId, itemData.Price);
+            itemButton.Init(itemData);
 
             _categories.Add(itemData.Category);
         }

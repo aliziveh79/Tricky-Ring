@@ -1,3 +1,4 @@
+using DataStructure;
 using ScriptableObjects.GameEvents;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,13 +14,11 @@ public class ShopItemButton : MonoBehaviour
     [SerializeField]
     private StringEvent onShopItemClicked;
 
-    private string _itemName;
-    private int _itemCost;
+    private ShopItem _data;
 
-    public void Init(string itemName, int itemCost)
+    public void Init(ShopItem data)
     {
-        _itemName = itemName;
-        _itemCost = itemCost;
+        _data = data;
 
         updateUI();
 
@@ -28,12 +27,12 @@ public class ShopItemButton : MonoBehaviour
 
     private void updateUI()
     {
-        itemNameText.text = _itemName;
-        itemCostText.text = _itemCost.ToString("N0");
+        itemNameText.text = _data.ItemId;
+        itemCostText.text = _data.Price.ToString("N0");
     }
 
     private void onClick()
     {
-        onShopItemClicked.Raise(_itemName);
+        onShopItemClicked.Raise(_data.ItemId);
     }
 }
