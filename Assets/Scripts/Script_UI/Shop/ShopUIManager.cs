@@ -2,6 +2,7 @@ using Data;
 using ScriptableObjects.GameEvents;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI
 {
@@ -52,11 +53,18 @@ namespace UI
                 _categories.Add(itemData.Category);
             }
 
+            bool firstCategory = true;
             foreach (string categoryName in _categories)
             {
                 GameObject categoryButtonObj = Instantiate(prefabCategoryButton, categoryPanelContent);
                 ShopCategoryButton categoryButton = categoryButtonObj.GetComponent<ShopCategoryButton>();
                 categoryButton.Init(categoryName);
+                if (firstCategory)
+                {
+                    // TODO: This is a temporary solution...
+                    categoryButton.OnClick();
+                    firstCategory = false;
+                }
             }
         }
     }

@@ -19,8 +19,6 @@ namespace UI
             _categoryName = categoryName;
 
             updateUI();
-
-            GetComponent<Button>().onClick.AddListener(onClick);
         }
 
         private void updateUI()
@@ -28,7 +26,7 @@ namespace UI
             categoryNameText.text = _categoryName;
         }
 
-        private void onClick()
+        public void OnClick()
         {
             onShopCategoryClicked.Raise(_categoryName);
         }
