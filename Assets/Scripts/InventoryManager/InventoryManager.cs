@@ -101,5 +101,17 @@ namespace Inventory
             // TODO: publish an event to notify that a power-up consumption failed
             return false;
         }
+
+        public int GetPowerUpCount(string powerUpId)
+        {
+            for (int i = 0; i < _inventory.PowerUps.Count; i++)
+            {
+                if (_inventory.PowerUps[i].PowerUpId == powerUpId)
+                {
+                    return _inventory.PowerUps[i].Count;
+                }
+            }
+            return 0;
+        }
     }
 }
