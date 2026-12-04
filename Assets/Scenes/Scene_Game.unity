@@ -698,6 +698,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OnScoreChanged: {fileID: 11400000, guid: db30db1ce9eefb04ab40230346534c26, type: 2}
+  OnWalletUpdated: {fileID: 11400000, guid: 205ad88e24e86ee49be76d6ce3b152e1, type: 2}
   playerNameText: {fileID: 1047216695}
   playerScoreText: {fileID: 1883447763}
   playerCoinsText: {fileID: 2636724675807617648}
