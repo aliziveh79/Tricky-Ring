@@ -1,17 +1,20 @@
 using System;
 using System.Collections.Generic;
 
-[Serializable]
-public class InventoryData
+namespace DataStructure
 {
-    public List<string> OwnedThemeIds = new();
+    [Serializable]
+    public class InventoryData
+    {
+        public List<string> OwnedThemeIds = new();
 
-    public List<PowerUpStack> PowerUps = new();
-}
+        public List<PowerUpStack> PowerUps = new();
+    }
 
-[Serializable]
-public class PowerUpStack
-{
-    public string PowerUpId;
-    public int Count;
+    [Serializable]
+    public class PowerUpStack
+    {
+        public string PowerUpId;
+        public int Count;
+    }
 }
