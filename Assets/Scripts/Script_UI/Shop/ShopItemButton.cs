@@ -14,7 +14,25 @@ public class ShopItemButton : MonoBehaviour
     [SerializeField]
     private StringEvent onShopItemClicked;
 
+    [SerializeField]
+    private StringEvent onShopCategoryClicked;
+
     private ShopItem _data;
+
+    private void Awake()
+    {
+        onShopCategoryClicked.OnEventRaised += onCategoryClicked;
+    }
+
+    private void OnDestroy()
+    {
+        onShopCategoryClicked.OnEventRaised -= onCategoryClicked;
+    }
+
+    private void onCategoryClicked(string categoryName)
+    {
+        gameObject.SetActive(categoryName == _data.Category);
+    }
 
     public void Init(ShopItem data)
     {
