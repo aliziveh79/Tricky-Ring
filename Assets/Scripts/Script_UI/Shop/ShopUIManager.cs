@@ -17,20 +17,31 @@ namespace UI
         private Transform categoryPanelContent;
         [SerializeField]
         private Transform shopContent;
+        [SerializeField]
+        private Text walletBalanceText;
 
         [SerializeField]
         private NullEvent onShopDataLoaded;
+        [SerializeField]
+        private IntEvent onWalletBalanceChanged;
 
         private HashSet<string> _categories = new();
 
         private void OnEnable()
         {
             onShopDataLoaded.OnEventRaised += onShopDataLoad;
+            onWalletBalanceChanged.OnEventRaised += onWalletBalanceChange;
         }
 
         private void OnDisable()
         {
             onShopDataLoaded.OnEventRaised -= onShopDataLoad;
+            onWalletBalanceChanged.OnEventRaised -= onWalletBalanceChange;
+        }
+
+        private void Start()
+        {
+            walletBalanceText.text = "Coins: " + WalletManager.WalletManager.Instance.Balance.ToString();
         }
 
         private void onShopDataLoad()
@@ -66,6 +77,11 @@ namespace UI
                     firstCategory = false;
                 }
             }
+        }
+
+        private void onWalletBalanceChange(int newBalance)
+        {
+            walletBalanceText.text = "Coins: " + newBalance.ToString();
         }
     }
 }
