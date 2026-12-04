@@ -173,6 +173,7 @@ MonoBehaviour:
   itemNameText: {fileID: 3426900624882089265}
   itemCostText: {fileID: 2244196214624719163}
   onShopItemClicked: {fileID: 11400000, guid: 2f8723c0f3db82047b55aedfb09320d3, type: 2}
+  onShopCategoryClicked: {fileID: 11400000, guid: a0dd29ef302e83a4faeddad9f7210a44, type: 2}
 --- !u!114 &6971404130981759044
 MonoBehaviour:
   m_ObjectHideFlags: 0

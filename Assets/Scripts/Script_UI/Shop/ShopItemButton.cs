@@ -29,6 +29,8 @@ public class ShopItemButton : MonoBehaviour
         onShopCategoryClicked.OnEventRaised -= onCategoryClicked;
     }
 
+
+    // TODO: Revisit this architecture and think further about a better design for this functionality.
     private void onCategoryClicked(string categoryName)
     {
         gameObject.SetActive(categoryName == _data.Category);
