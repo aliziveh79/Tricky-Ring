@@ -8,5 +8,6 @@ namespace DataStructure
         public int score;
         public int walletBalance;
         public bool isUser;
+        public InventoryData inventoryData;
     }
 }

@@ -40,12 +40,12 @@ namespace ShopManager
 
         private void handlePurchaseSuccess(ShopItem item)
         {
-            //Add To Inventory
+            //TODO: Add To Inventory
         }
 
         private void handlePurchaseFailure(ShopItem item)
         {
-            //Show popup message
+            //TODO: Show popup message
         }
     }
 }
