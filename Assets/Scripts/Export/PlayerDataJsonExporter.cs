@@ -21,6 +21,7 @@ namespace Export
                     name = PlayerPrefsSaveService.Main.LoadString("PlayerName", "Honey Drops"),
                     score = PlayerPrefsSaveService.Main.LoadInt("Score", 6000),
                     walletBalance = PlayerPrefsSaveService.Main.LoadInt("WalletBalance", 0),
+                    inventoryJson= PlayerPrefsSaveService.Main.LoadString("Inventory", "{}"),
                     isUser = true
                 };
 
