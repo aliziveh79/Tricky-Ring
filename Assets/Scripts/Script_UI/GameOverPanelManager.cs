@@ -9,9 +9,9 @@ namespace UI
     public class GameOverPanelManager : MonoBehaviour
     {
        [SerializeField] private IntEvent OnScoreChanged;
+        [SerializeField] private IntEvent OnWalletUpdated;
 
-       
-       [SerializeField] private TextMeshProUGUI playerNameText;
+        [SerializeField] private TextMeshProUGUI playerNameText;
        [SerializeField] private TextMeshProUGUI playerScoreText;
        [SerializeField] private TextMeshProUGUI playerCoinsText;
         [SerializeField] private TextMeshProUGUI playerHighScoreText;
@@ -28,7 +28,7 @@ namespace UI
         private void OnEnable()
        {
            OnScoreChanged.OnEventRaised += OnScoreChange;
-            WalletManager.WalletManager.Instance.OnBalanceChanged += onCoinsChanged;
+            OnWalletUpdated.OnEventRaised += onCoinsChanged;
        }
        private void OnDisable()
        {

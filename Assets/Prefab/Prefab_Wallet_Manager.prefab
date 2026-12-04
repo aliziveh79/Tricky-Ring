@@ -44,3 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc3ea765fc3c9f242b7eee0e00b9ae11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnWalletUpdated: {fileID: 11400000, guid: 205ad88e24e86ee49be76d6ce3b152e1, type: 2}
+  OnNotEnoughMoney: {fileID: 11400000, guid: b6cdb3a2f0d8f054b8ef35a8e2ce22c2, type: 2}

@@ -1,3 +1,4 @@
+using ScriptableObjects.GameEvents;
 using ScriptableObjects.Services;
 using System;
 using UnityEngine;
@@ -11,8 +12,10 @@ namespace WalletManager
 
         public static WalletManager Instance;
 
-        public event Action<int> OnBalanceChanged;
-        public event Action OnNotEnoughMoney;
+        [SerializeField]
+        private IntEvent OnWalletUpdated;
+        [SerializeField]
+        private NullEvent OnNotEnoughMoney;
 
         public int Balance
         {
@@ -52,7 +55,7 @@ namespace WalletManager
             if (amount > _balance)
             {
                 //TODO: SFX
-                OnNotEnoughMoney?.Invoke();
+                OnNotEnoughMoney.Raise();
                 return false;
             }
             _balance -= amount;
@@ -63,12 +66,13 @@ namespace WalletManager
         private void loadWallet()
         {
             _balance = PlayerPrefsSaveService.Main.LoadInt("WalletBalance", 0);
+            OnWalletUpdated.Raise(_balance);
         }
 
         private void saveWallet()
         {
             PlayerPrefsSaveService.Main.SaveInt("WalletBalance", _balance);
-            OnBalanceChanged?.Invoke(_balance);
+            OnWalletUpdated.Raise(_balance);
         }
     }
 }
