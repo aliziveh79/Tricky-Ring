@@ -92,5 +92,17 @@ namespace Data
         {
             // we are on version 1, so no migration needed!
         }
+
+        public ShopItem GetShopItemById(string itemId)
+        {
+            foreach (var item in _shopData.Items)
+            {
+                if (item.ItemId == itemId)
+                {
+                    return item;
+                }
+            }
+            return null; // Item not found
+        }
     }
 }
