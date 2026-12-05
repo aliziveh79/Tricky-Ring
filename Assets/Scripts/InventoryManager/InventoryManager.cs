@@ -1,4 +1,5 @@
 using DataStructure;
+using ScriptableObjects.GameEvents;
 using ScriptableObjects.Services;
 using UnityEngine;
 
@@ -7,6 +8,9 @@ namespace Inventory
     public class InventoryManager : MonoBehaviour
     {
         public static InventoryManager Instance { get; private set; }
+
+        [SerializeField]
+        private NullEvent onEnventoryUpdated;
 
         private InventoryData _inventory = new();
 
@@ -38,7 +42,7 @@ namespace Inventory
         {
             string inventoryJson = JsonUtility.ToJson(_inventory);
             PlayerPrefsSaveService.Main.SaveString("Inventory", inventoryJson);
-            // TODO: publish an event to notify that the inventory has been updated
+            onEnventoryUpdated.Raise();
         }
 
         public bool OwnsTheme(string themeId)
@@ -56,7 +60,6 @@ namespace Inventory
 
             _inventory.OwnedThemeIds.Add(themeId);
             saveInventory();
-            // TODO: publish an event to notify that a new theme has been added
             return true;
         }
 
@@ -74,7 +77,6 @@ namespace Inventory
                 if (_inventory.PowerUps[i].PowerUpId == powerUpId)
                 {
                     _inventory.PowerUps[i].Count++;
-                    // TODO: publish an event to notify that a power-up has been added
                     saveInventory();
                     return;
                 }
@@ -86,7 +88,6 @@ namespace Inventory
                 Count = 1
             });
             saveInventory();
-            // TODO: publish an event to notify that a power-up has been added
         }
 
         public bool TryConsumePowerUp(string powerUpId)
@@ -103,7 +104,6 @@ namespace Inventory
                         _inventory.PowerUps[i] = _inventory.PowerUps[lastIndex];
                         _inventory.PowerUps.RemoveAt(lastIndex);
                     }
-                    // TODO: publish an event to notify that a power-up has been consumed
                     saveInventory();
                     return true;
                 }
