@@ -7,6 +7,8 @@ namespace DataStructure
     public class InventoryData
     {
         public List<string> OwnedThemeIds = new();
+        public string EquippedPlayerThemeId;
+        public string EquippedGameThemeId;
 
         public List<PowerUpStack> PowerUps = new();
     }
