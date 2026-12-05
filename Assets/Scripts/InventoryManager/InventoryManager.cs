@@ -60,14 +60,22 @@ namespace Inventory
             return true;
         }
 
+        public bool IsThemeEquipped(string themeId)
+        {
+            return (_inventory.EquippedGameThemeId == themeId
+                || _inventory.EquippedPlayerThemeId == themeId);
+        }
+
         public void AddPowerUp(string powerUpId)
         {
+            Debug.Log($"Adding power-up: {powerUpId}");
             for (int i = 0; i < _inventory.PowerUps.Count; i++)
             {
                 if (_inventory.PowerUps[i].PowerUpId == powerUpId)
                 {
                     _inventory.PowerUps[i].Count++;
                     // TODO: publish an event to notify that a power-up has been added
+                    saveInventory();
                     return;
                 }
             }
@@ -77,6 +85,7 @@ namespace Inventory
                 PowerUpId = powerUpId,
                 Count = 1
             });
+            saveInventory();
             // TODO: publish an event to notify that a power-up has been added
         }
 
@@ -95,6 +104,7 @@ namespace Inventory
                         _inventory.PowerUps.RemoveAt(lastIndex);
                     }
                     // TODO: publish an event to notify that a power-up has been consumed
+                    saveInventory();
                     return true;
                 }
             }
