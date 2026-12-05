@@ -1,4 +1,5 @@
 using Data;
+using DG.Tweening;
 using ScriptableObjects.GameEvents;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,24 +20,42 @@ namespace UI
         private Transform shopContent;
         [SerializeField]
         private Text walletBalanceText;
+        [SerializeField]
+        private RectTransform popUpRect;
 
         [SerializeField]
         private NullEvent onShopDataLoaded;
         [SerializeField]
         private IntEvent onWalletBalanceChanged;
+        [SerializeField]
+        private NullEvent onNotEnoughMoney;
 
         private HashSet<string> _categories = new();
+
+        private float popUpHiddenY = 200;
+        private float popUpVisibleY = -50f;
+        private float popUpSlideDuration = 0.4f;
+        private float popUpStayDuration = 1f;
+        private Tween popUpTween;
+
+        private void Awake()
+        {
+            // TODO: Implement a centralized manager to handle pop-ups, toast, etc.
+            popUpRect.anchoredPosition = new Vector2(popUpRect.anchoredPosition.x, popUpHiddenY);
+        }
 
         private void OnEnable()
         {
             onShopDataLoaded.OnEventRaised += onShopDataLoad;
             onWalletBalanceChanged.OnEventRaised += onWalletBalanceChange;
+            onNotEnoughMoney.OnEventRaised += showNotEnoughMoneyPopUp;
         }
 
         private void OnDisable()
         {
             onShopDataLoaded.OnEventRaised -= onShopDataLoad;
             onWalletBalanceChanged.OnEventRaised -= onWalletBalanceChange;
+            onNotEnoughMoney.OnEventRaised -= showNotEnoughMoneyPopUp;
         }
 
         private void Start()
@@ -82,6 +101,18 @@ namespace UI
         private void onWalletBalanceChange(int newBalance)
         {
             walletBalanceText.text = "Coins: " + newBalance.ToString();
+        }
+
+        private void showNotEnoughMoneyPopUp()
+        {
+            popUpTween?.Kill();
+
+            popUpTween = DOTween.Sequence()
+                .Append(popUpRect.DOAnchorPosY(popUpVisibleY, popUpSlideDuration)
+                .SetEase(Ease.OutBack))
+                .AppendInterval(popUpStayDuration)
+                .Append(popUpRect.DOAnchorPosY(popUpHiddenY, popUpSlideDuration)
+                .SetEase(Ease.InBack));
         }
     }
 }
