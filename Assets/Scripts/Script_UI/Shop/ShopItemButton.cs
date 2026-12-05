@@ -36,6 +36,10 @@ namespace UI
         private void Awake()
         {
             onShopCategoryClicked.OnEventRaised += onCategoryClicked;
+
+            // TODO: I know this is bad approach - every button subscribes to the global inventory-updated event,
+            // so ALL buttons run their update logic on EVERY inventory change.
+            // Intentionally leaving this for now - refactor later.
             onInventoryUpdated.OnEventRaised += onInventoryUpdate;
         }
 
