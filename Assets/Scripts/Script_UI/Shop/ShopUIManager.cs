@@ -1,5 +1,6 @@
 using Data;
 using DG.Tweening;
+using Inventory;
 using ScriptableObjects.GameEvents;
 using System.Collections.Generic;
 using UnityEngine;
@@ -78,7 +79,27 @@ namespace UI
 
                 GameObject itemButtonObj = Instantiate(prefabItemButton, shopContent);
                 ShopItemButton itemButton = itemButtonObj.GetComponent<ShopItemButton>();
-                itemButton.Init(itemData);
+                ShopItemButton.State itemState = ShopItemButton.State.NotOwned;
+
+                // TODO: This logic is not scalable. The better way is using a boolean property in the ShopItem class to indicate that item is stackable or not.
+                if (itemData.Category == "PowerUp")
+                {
+                    int itemCount = InventoryManager.Instance.GetPowerUpCount(itemData.ItemId);
+                    itemButton.Init(itemData, ShopItemButton.State.Owned, itemCount);
+                }
+                else
+                {
+                    bool ownsTheme = InventoryManager.Instance.OwnsTheme(itemData.ItemId);
+                    if (ownsTheme)
+                    {
+                        itemState =  ShopItemButton.State.Owned;
+                    }
+                    if(InventoryManager.Instance.IsThemeEquipped(itemData.ItemId))
+                    {
+                        itemState = ShopItemButton.State.Equipped;
+                    }
+                    itemButton.Init(itemData, itemState);
+                }
 
                 _categories.Add(itemData.Category);
             }

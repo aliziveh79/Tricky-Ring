@@ -176,6 +176,7 @@ MonoBehaviour:
   badgeText: {fileID: 3209539881577920596}
   onShopItemClicked: {fileID: 11400000, guid: 2f8723c0f3db82047b55aedfb09320d3, type: 2}
   onShopCategoryClicked: {fileID: 11400000, guid: a0dd29ef302e83a4faeddad9f7210a44, type: 2}
+  onInventoryUpdated: {fileID: 11400000, guid: 74578f0effb6c6c49a038c9773d6561e, type: 2}
 --- !u!114 &6971404130981759044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -449,7 +450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.04757636, g: 0.38679248, b: 0, a: 1}
+  m_Color: {r: 0.30594304, g: 0.6037736, b: 0.26486292, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
