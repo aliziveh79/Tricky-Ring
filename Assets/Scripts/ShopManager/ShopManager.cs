@@ -52,7 +52,7 @@ namespace ShopManager
             if ((item.Category == "PlayerTheme" || item.Category == "GameTheme")
                 && InventoryManager.Instance.OwnsTheme(item.ItemId))
             {
-                handlePurchaseFailure(item);
+                InventoryManager.Instance.EquipTheme(item.Category, item.ItemId);
                 return;
             }
 
