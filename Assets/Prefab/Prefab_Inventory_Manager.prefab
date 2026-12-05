@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78f8842e822fedd4cb1c2f487ce0d2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  onEnventoryUpdated: {fileID: 11400000, guid: 74578f0effb6c6c49a038c9773d6561e, type: 2}

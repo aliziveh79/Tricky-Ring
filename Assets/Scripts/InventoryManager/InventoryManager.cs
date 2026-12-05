@@ -63,6 +63,26 @@ namespace Inventory
             return true;
         }
 
+        public void EquipTheme(string category, string themeId)
+        {
+            if (!OwnsTheme(themeId))
+            {
+                return;
+            }
+
+            switch(category)
+            {
+                case "GameTheme":
+                    _inventory.EquippedGameThemeId = themeId;
+                    break;
+                case "PlayerTheme":
+                    _inventory.EquippedPlayerThemeId = themeId;
+                    break;
+            }
+
+            saveInventory();
+        }
+
         public bool IsThemeEquipped(string themeId)
         {
             return (_inventory.EquippedGameThemeId == themeId
@@ -71,7 +91,6 @@ namespace Inventory
 
         public void AddPowerUp(string powerUpId)
         {
-            Debug.Log($"Adding power-up: {powerUpId}");
             for (int i = 0; i < _inventory.PowerUps.Count; i++)
             {
                 if (_inventory.PowerUps[i].PowerUpId == powerUpId)
