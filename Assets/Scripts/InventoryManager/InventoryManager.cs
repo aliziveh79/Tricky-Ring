@@ -24,10 +24,7 @@ namespace Inventory
             {
                 Instance = this;
             }
-        }
-
-        private void Start()
-        {
+            
             loadInventory();
         }
 
@@ -70,7 +67,7 @@ namespace Inventory
                 return;
             }
 
-            switch(category)
+            switch (category)
             {
                 case "GameTheme":
                     _inventory.EquippedGameThemeId = themeId;
@@ -87,6 +84,18 @@ namespace Inventory
         {
             return (_inventory.EquippedGameThemeId == themeId
                 || _inventory.EquippedPlayerThemeId == themeId);
+        }
+
+        public string GetEquippedThemeId(string category)
+        {
+            switch (category)
+            {
+                case "PlayerTheme":
+                    return _inventory.EquippedPlayerThemeId;
+                case "GameTheme":
+                    return _inventory.EquippedGameThemeId;
+                default: return null;
+            }
         }
 
         public void AddPowerUp(string powerUpId)
