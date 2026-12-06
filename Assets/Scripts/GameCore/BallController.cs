@@ -118,6 +118,8 @@ namespace GameCore
 
         private void Die()
         {
+            WalletManager.WalletManager.Instance.TopUp(_score);
+
             AudioManger.AudioManager.Instance.PlaySFX(SoundType.Explosion);
             speed = 0;
 
@@ -141,8 +143,6 @@ namespace GameCore
                 
                 if (_spriteRenderer)
                     _spriteRenderer.color = _firstColor;
-
-                WalletManager.WalletManager.Instance.TopUp(_score);
 
                 Reset();
             });
