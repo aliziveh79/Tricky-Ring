@@ -1,6 +1,5 @@
 using DataStructure;
 using ScriptableObjects.GameEvents;
-using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,13 +7,6 @@ namespace UI
 {
     public class ShopItemButton : MonoBehaviour
     {
-        public enum State
-        {
-            NotOwned,
-            Owned,
-            Equipped
-        }
-
         [SerializeField]
         private Text itemNameText;
         [SerializeField]
@@ -23,15 +15,13 @@ namespace UI
         private Text badgeText;
 
         [SerializeField]
-        private StringEvent onShopItemClicked;
+        private ShopItemEvent onShopItemClicked;
         [SerializeField]
         private StringEvent onShopCategoryClicked;
         [SerializeField]
         private NullEvent onInventoryUpdated;
 
         private ShopItem _data;
-        private State _state;
-        private int _count; // just for stackable items
 
         private void Awake()
         {
@@ -57,31 +47,12 @@ namespace UI
 
         private void onInventoryUpdate()
         {
-            if (_data.Category == "PowerUp")
-            {
-                int itemCount = Inventory.InventoryManager.Instance.GetPowerUpCount(_data.ItemId);
-                _count = itemCount;
-            }
-            else
-            {
-                bool ownsTheme = Inventory.InventoryManager.Instance.OwnsTheme(_data.ItemId);
-                if (ownsTheme)
-                {
-                    _state = State.Owned;
-                }
-                if (Inventory.InventoryManager.Instance.IsThemeEquipped(_data.ItemId))
-                {
-                    _state = State.Equipped;
-                }
-            }
             updateUI();
         }
 
-        public void Init(ShopItem data, State state, int count = 0)
+        public void Init(ShopItem data)
         {
             _data = data;
-            _state = state;
-            _count = count;
 
             updateUI();
 
@@ -97,28 +68,26 @@ namespace UI
 
             if (_data.Category == "PowerUp") // is Stackable, TODO: Revisit this architecture and think further about a better design for this functionality.
             {
-                if (_count > 0)
+                int itemCount = Inventory.InventoryManager.Instance.GetPowerUpCount(_data.ItemId);
+                if (itemCount > 0)
                 {
-                    badgeText.text = _count.ToString();
+                    badgeText.text = itemCount.ToString();
                 }
             }
             else
             {
-                switch (_state)
+                bool ownsTheme = Inventory.InventoryManager.Instance.OwnsTheme(_data.ItemId);
+                if (ownsTheme)
                 {
-                    case State.Owned:
-                        badgeText.text = "Owned";
-                        break;
-                    case State.Equipped:
-                        badgeText.text = "Equipped";
-                        break;
+                    bool isThemeEquipped = Inventory.InventoryManager.Instance.IsThemeEquipped(_data.ItemId);
+                    badgeText.text = isThemeEquipped ? "Equipped" : "Owned";
                 }
             }
         }
 
         private void onClick()
         {
-            onShopItemClicked.Raise(_data.ItemId);
+            onShopItemClicked.Raise(_data);
         }
     }
 }

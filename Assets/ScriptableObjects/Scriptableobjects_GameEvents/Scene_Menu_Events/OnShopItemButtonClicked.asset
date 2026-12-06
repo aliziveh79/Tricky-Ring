@@ -9,7 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c55e7e281c9c6ee4a882fae45718be9b, type: 3}
+  m_Script: {fileID: 11500000, guid: 14a2637b8afd75342907cb52160a7fde, type: 3}
   m_Name: OnShopItemButtonClicked
   m_EditorClassIdentifier: 
-  test: 0

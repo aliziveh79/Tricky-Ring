@@ -1,4 +1,3 @@
-using Data;
 using DataStructure;
 using Inventory;
 using ScriptableObjects.GameEvents;
@@ -11,7 +10,7 @@ namespace ShopManager
         public static ShopManager Instance { get; private set; }
 
         [SerializeField]
-        private StringEvent onShopItemClicked;
+        private ShopItemEvent onShopItemClicked;
 
         private void Awake()
         {
@@ -31,16 +30,15 @@ namespace ShopManager
             onShopItemClicked.OnEventRaised += onShopItemButtonClicked;
         }
 
-        private void onShopItemButtonClicked(string itemId)
+        private void onShopItemButtonClicked(ShopItem item)
         {
-            ShopItem item = ShopDataManager.Instance.GetShopItemById(itemId);
             if (item != null)
             {
                 tryPurchaseItem(item);
             }
             else
             {
-                Debug.LogError($"Shop item with ID {itemId} not found.");
+                Debug.LogError($"Shop item not found.");
             }
         }
 
