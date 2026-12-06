@@ -12,7 +12,7 @@ public class ThemeApplier : MonoBehaviour
     {
         string equippedTheme = Inventory.InventoryManager.Instance.GetEquippedThemeId(categoryName);
 
-        string spriteToLoad = equippedTheme == null ? "Default" : equippedTheme;
+        string spriteToLoad = equippedTheme == null ? "default" : equippedTheme;
         Sprite theme = Resources.Load<Sprite>($"Themes/{categoryName}_{spriteToLoad}");
 
         targetSpriteRenderer.sprite = theme;
