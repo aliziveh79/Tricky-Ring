@@ -7,7 +7,6 @@ namespace Data
 {
     public class ShopDataManager : MonoBehaviour
     {
-        public static ShopDataManager Instance {  get; private set; }
         public enum DataSource
         {
             File,
@@ -35,17 +34,6 @@ namespace Data
 
         [SerializeField]
         private uint serializationVersion = 1;  // add version to every json file for backward campability
-
-        private void Awake()
-        {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-        }
 
         private void Start()
         {
