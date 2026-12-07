@@ -32,6 +32,10 @@ include ':launcher', ':unityLibrary'
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
+        flatDir {
+           dirs "${rootDir}/unityLibrary/libs"
+        }
+        
         **ARTIFACTORYREPOSITORY**
 
         // ─── Iranian Mirrors ───────────────────────────────────────
