@@ -21,10 +21,13 @@ namespace Data
             }
         }
 
-        private static string filePath => Path.Combine(Application.persistentDataPath, "shop.json");
-        private static string apiUrl => "https://something.paeezan.ir";
-
         private ShopData _shopData;
+
+        [SerializeField]
+        private string defaultJsonPath;
+
+        [SerializeField]
+        private string apiUrl => "https://something.paeezan.ir";
 
         [SerializeField]
         private NullEvent onShopDataLoaded;
@@ -51,7 +54,7 @@ namespace Data
 
         private ShopData loadDataFromFile()
         {
-            string json = File.ReadAllText(filePath);
+            string json = Resources.Load<TextAsset>("Shop/" + defaultJsonPath).text;
             return JsonUtility.FromJson<ShopData>(json);
         }
 

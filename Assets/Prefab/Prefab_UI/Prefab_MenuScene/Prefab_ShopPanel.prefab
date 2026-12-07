@@ -786,6 +786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 689ba35b97145a34e84ac4cdfa2e1994, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultJsonPath: JSONShop
   onShopDataLoaded: {fileID: 11400000, guid: 9570e777fc4cdf94f8dfc698942c789d, type: 2}
   source: 0
   serializationVersion: 1

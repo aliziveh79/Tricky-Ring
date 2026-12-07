@@ -1,0 +1,53 @@
+{
+    "Version": 1,
+    "Items": [
+        {
+            "Version": 1,
+            "ItemId": "shield",
+            "Category": "PowerUp",
+            "Price": 1000
+        },
+        {
+            "Version": 1,
+            "ItemId": "double_score",
+            "Category": "PowerUp",
+            "Price": 1000
+        },
+        {
+            "Version": 1,
+            "ItemId": "default",
+            "Category": "PlayerTheme",
+            "Price": 0
+        },
+        {
+            "Version": 1,
+            "ItemId": "golden_ball",
+            "Category": "PlayerTheme",
+            "Price": 2000
+        },
+        {
+            "Version": 1,
+            "ItemId": "blue_ball",
+            "Category": "PlayerTheme",
+            "Price": 2000
+        },
+        {
+            "Version": 1,
+            "ItemId": "default",
+            "Category": "GameTheme",
+            "Price": 0
+        },
+        {
+            "Version": 1,
+            "ItemId": "neon_theme",
+            "Category": "GameTheme",
+            "Price": 3000
+        },
+        {
+            "Version": 1,
+            "ItemId": "space_world",
+            "Category": "GameTheme",
+            "Price": 3000
+        }
+    ]
+}
