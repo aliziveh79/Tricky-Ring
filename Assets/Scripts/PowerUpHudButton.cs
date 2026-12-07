@@ -60,6 +60,7 @@ namespace PowerUp
 
             bool canUse = _manager.RunActive && count > 0 && _powerUp.CanActivate(_manager);
             button.interactable = canUse;
+            button.gameObject.SetActive(_manager.RunActive && ((count > 0) || _powerUp.IsActive(_manager)));
 
             if (activeOverlaySprite != null)
             {
