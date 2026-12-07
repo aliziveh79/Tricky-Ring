@@ -292,4 +292,5 @@ MonoBehaviour:
   button: {fileID: 1028053413071690338}
   iconImage: {fileID: 8605793224418648334}
   countText: {fileID: 6820765408495816853}
-  activeOverlay: {fileID: 4396689408767801200}
+  activeOverlaySprite: {fileID: 4396689408767801200}
+  onInventoryUpdated: {fileID: 11400000, guid: 74578f0effb6c6c49a038c9773d6561e, type: 2}
