@@ -2,6 +2,7 @@ using DG.Tweening;
 using Enums;
 using UnityEngine;
 using ScriptableObjects.GameEvents;
+using PowerUp;
 
 namespace GameCore
 {
@@ -28,6 +29,9 @@ namespace GameCore
         [SerializeField] private float dieScaleTime = 0.5f;
         [SerializeField] private float dieRotationTime = 0.5f;
         [SerializeField] private float dieFadeTime = 0.5f;
+
+        [SerializeField] private PowerUpManager powerUps;
+        [SerializeField] private ObstacleManager obstacles;
 
         private int _score;
         private float angle;
@@ -103,14 +107,18 @@ namespace GameCore
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!canMove)
-                return;
-
             if (other.CompareTag("Obsticle"))
+            {
+                if (powerUps.TryBlock())
+                {
+                    obstacles.BreakObstacle(other.gameObject);
+                    return;
+                }
                 OnGameEnded.Raise();
+            }
             else
             {
-                _score += increasedScoreByPickingStars;
+                _score += increasedScoreByPickingStars * powerUps.ScoreMultiplier;
                 OnScoreChanged.Raise(_score);
                 AudioManger.AudioManager.Instance.PlaySFX(SoundType.Score);
             }
