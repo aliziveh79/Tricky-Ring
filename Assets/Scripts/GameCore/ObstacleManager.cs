@@ -217,5 +217,22 @@ namespace GameCore
                         Destroy(ob);
                 });
         }
+
+        public void BreakObstacle(GameObject ob)
+        {
+            if (_obsticles.Remove(ob))
+            {
+                RemoveWithAnimation(ob);
+            }
+        }
+
+        public void ClearThreats()
+        {
+            foreach (var ob in _obsticles)
+            {
+                RemoveWithAnimation(ob);
+            }
+            _obsticles.Clear();
+        }
     }
 }
