@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ClearThreatsPowerUp
   m_EditorClassIdentifier: 
   Id: clear_threats
-  Icon: {fileID: -6231044458718751821, guid: cf5e7d5ccb514ca498138b2c948ceede, type: 3}
+  Icon: {fileID: 7094630020073668161, guid: bea8fdd1f2965d040b251bf5101d56fa, type: 3}

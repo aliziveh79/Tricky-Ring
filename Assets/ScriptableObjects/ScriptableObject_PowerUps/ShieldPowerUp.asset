@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ShieldPowerUp
   m_EditorClassIdentifier: 
   Id: shield
-  Icon: {fileID: -6231044458718751821, guid: 7145dfdb3be20f142b176ad028470b22, type: 3}
+  Icon: {fileID: -2122652254349536166, guid: 186ca0e87f9016947ad2042bf21d96c7, type: 3}
