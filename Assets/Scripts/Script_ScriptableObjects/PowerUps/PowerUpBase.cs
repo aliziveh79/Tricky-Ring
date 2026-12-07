@@ -15,7 +15,7 @@ namespace PowerUp
 
         public virtual bool CanActivate(PowerUpManager manager)
         {
-            return false;
+            return true;
         }
 
         public abstract void Activate(PowerUpManager manager);
