@@ -15,6 +15,12 @@
         },
         {
             "Version": 1,
+            "ItemId": "clear_threats",
+            "Category": "PowerUp",
+            "Price": 1000
+        },
+        {
+            "Version": 1,
             "ItemId": "default",
             "Category": "PlayerTheme",
             "Price": 0
