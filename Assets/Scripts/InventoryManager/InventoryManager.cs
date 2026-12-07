@@ -24,7 +24,7 @@ namespace Inventory
             {
                 Instance = this;
             }
-            
+
             loadInventory();
         }
 
@@ -32,6 +32,11 @@ namespace Inventory
         {
             string inventoryJson = PlayerPrefsSaveService.Main.LoadString("Inventory", "{}");
             _inventory = JsonUtility.FromJson<InventoryData>(inventoryJson);
+            if (string.IsNullOrEmpty(_inventory.EquippedGameThemeId)
+                || string.IsNullOrEmpty(_inventory.EquippedPlayerThemeId))
+            {
+                _inventory.EquippedGameThemeId = _inventory.EquippedPlayerThemeId = "default";
+            }
             // TODO: publish an event to notify that the inventory has been loaded
         }
 
@@ -42,9 +47,14 @@ namespace Inventory
             onEnventoryUpdated.Raise();
         }
 
+        private bool isDefaultTheme(string themeId)
+        {
+            return themeId == "default";
+        }
+
         public bool OwnsTheme(string themeId)
         {
-            return _inventory.OwnedThemeIds.Contains(themeId);
+            return _inventory.OwnedThemeIds.Contains(themeId) || isDefaultTheme(themeId);
         }
 
         public bool TryAddTheme(string themeId)
@@ -80,10 +90,10 @@ namespace Inventory
             saveInventory();
         }
 
-        public bool IsThemeEquipped(string themeId)
+        public bool IsThemeEquipped(string category, string themeId)
         {
-            return (_inventory.EquippedGameThemeId == themeId
-                || _inventory.EquippedPlayerThemeId == themeId);
+            return ((category == "GameTheme" && _inventory.EquippedGameThemeId == themeId)
+                || (category == "PlayerTheme" && _inventory.EquippedPlayerThemeId == themeId));
         }
 
         public string GetEquippedThemeId(string category)

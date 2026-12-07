@@ -64,7 +64,7 @@ namespace UI
             badgeText.text = "Buy";
 
             itemNameText.text = _data.ItemId;
-            itemCostText.text = _data.Price.ToString("N0");
+            itemCostText.text = _data.Price == 0 ? "FREE" : _data.Price.ToString("N0");
 
             if (_data.Category == "PowerUp") // is Stackable, TODO: Revisit this architecture and think further about a better design for this functionality.
             {
@@ -79,7 +79,7 @@ namespace UI
                 bool ownsTheme = Inventory.InventoryManager.Instance.OwnsTheme(_data.ItemId);
                 if (ownsTheme)
                 {
-                    bool isThemeEquipped = Inventory.InventoryManager.Instance.IsThemeEquipped(_data.ItemId);
+                    bool isThemeEquipped = Inventory.InventoryManager.Instance.IsThemeEquipped(_data.Category, _data.ItemId);
                     badgeText.text = isThemeEquipped ? "Equipped" : "Owned";
                 }
             }
