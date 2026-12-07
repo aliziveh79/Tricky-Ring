@@ -21,7 +21,7 @@ namespace UI
        {
            playerScoreText.text = "Score: " + 0;
            playerNameText.text = PlayerPrefsSaveService.Main.LoadString("PlayerName","Honey Drops");
-           playerHighScoreText.text ="HighScore : " +  PlayerPrefsSaveService.Main.LoadInt("PlayerScore",5000).ToString();
+           playerHighScoreText.text ="HighScore : " +  PlayerPrefsSaveService.Main.LoadInt("PlayerHighScore",5000).ToString();
            playerCoinsText.text = "Coins: " + 0;
         }
 
@@ -38,7 +38,7 @@ namespace UI
        private void OnScoreChange(int score)
        {
            playerScoreText.text = "Score : " + score;
-            playerHighScoreText.text = "High Score : " + PlayerPrefsSaveService.Main.LoadInt("PlayerScore",5000);
+            playerHighScoreText.text = "High Score : " + PlayerPrefsSaveService.Main.LoadInt("PlayerHighScore",5000);
        }
 
         private void onCoinsChanged(int coins)

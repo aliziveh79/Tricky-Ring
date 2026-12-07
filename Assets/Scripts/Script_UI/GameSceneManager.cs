@@ -27,7 +27,7 @@ namespace UI
             playerScore = 0;
             playerScoreText.text = "Score : 0";
 
-            playerHighScore = PlayerPrefsSaveService.Main.LoadInt("PlayerScore", 5000);
+            playerHighScore = PlayerPrefsSaveService.Main.LoadInt("PlayerHighScore", 0);
             playerHighScoreText.text = "HighScore : " + playerHighScore;
         }
 
@@ -60,7 +60,7 @@ namespace UI
             if (playerScore > playerHighScore)
             {
                 playerHighScore = playerScore;
-                PlayerPrefsSaveService.Main.SaveInt("PlayerScore", playerHighScore);
+                PlayerPrefsSaveService.Main.SaveInt("PlayerHighScore", playerHighScore);
                 playerHighScoreText.text = "HighScore : " + playerHighScore;
                 
                 if (!highScoreSoundPlayed)

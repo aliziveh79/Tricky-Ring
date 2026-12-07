@@ -120,7 +120,7 @@ namespace UI
                 var player = players[dataIndex];
 
                 var ui = go.GetComponent<LeaderBoardItem>();
-                ui.Initialize(player.rank, player.name, player.score, player.isUser);
+                ui.Initialize(player.rank, player.name, player.highScore, player.isUser);
 
                 RectTransform rt = go.GetComponent<RectTransform>();
                 rt.anchoredPosition = new Vector2(0, -dataIndex * itemHeight);

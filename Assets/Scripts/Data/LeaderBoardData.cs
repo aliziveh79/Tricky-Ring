@@ -87,7 +87,7 @@ namespace Data
                     {
                         name = nameOfUser,
                         rank = i + 1,
-                        score = Random.Range(0, 100000),
+                        highScore = Random.Range(0, 100000),
                         isUser = false
                     });
                 }
@@ -96,13 +96,13 @@ namespace Data
             }
 
 
-            players.Sort((a, b) => b.score.CompareTo(a.score));
+            players.Sort((a, b) => b.highScore.CompareTo(a.highScore));
 
 
             PlayerInfo user = new PlayerInfo
             {
                 name = PlayerPrefsSaveService.Main.LoadString("PlayerName", "Honey Drops"),
-                score = PlayerPrefsSaveService.Main.LoadInt("PlayerScore", 5000),
+                highScore = PlayerPrefsSaveService.Main.LoadInt("PlayerHighScore", 5000),
                 isUser = true
             };
 

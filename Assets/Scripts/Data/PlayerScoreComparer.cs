@@ -7,7 +7,7 @@ namespace Data
     {
         public int Compare(PlayerInfo a, PlayerInfo b)
         {
-            return b.score.CompareTo(a.score);  
+            return b.highScore.CompareTo(a.highScore);  
         }
     }
 }
