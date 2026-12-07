@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67464fd706ed61248867b2103d22bc0b, type: 3}
+  m_Name: ShieldPowerUp
+  m_EditorClassIdentifier: 
+  Id: shield
+  Icon: {fileID: -6231044458718751821, guid: 7145dfdb3be20f142b176ad028470b22, type: 3}
