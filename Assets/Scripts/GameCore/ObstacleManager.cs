@@ -32,7 +32,7 @@ namespace GameCore
 
         private bool _isGameOver = false;
 
-
+        private int _numberOfThreats;
 
         private void OnBallStartMoving()
         {
@@ -40,8 +40,11 @@ namespace GameCore
             seq.AppendCallback(() =>
             {
                 _isGameOver = false;
-                for (int i = 0; i < 4; i++)
+                _numberOfThreats = 4;
+                for (int i = 0; i < _numberOfThreats; i++)
+                {
                     SpawnNewObstacle();
+                }
                 RefreshScoreItem();
             }).SetDelay(0.5f);
         }
@@ -88,6 +91,7 @@ namespace GameCore
             {
                 _lastScoreStep = step;
                 SpawnNewObstacle();
+                _numberOfThreats++;
             }
 
             RefreshObstacles();
@@ -114,7 +118,7 @@ namespace GameCore
             foreach (var ob in toRemove)
                 RemoveWithAnimation(ob);
 
-            for (int i = 0; i < removeCount; i++)
+            for (int i = _obsticles.Count; i < _numberOfThreats; i++)
                 SpawnNewObstacle();
         }
 
