@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2637ea1f7d0395849a6f404223d25f7d, type: 3}
   m_Name: ClearThreatsPowerUp
   m_EditorClassIdentifier: 
-  Id: create_threats
-  Icon: {fileID: -1494321272, guid: 5ff3e5bcf4acd9544ba7e96d48724c2d, type: 3}
+  Id: clear_threats
+  Icon: {fileID: -6231044458718751821, guid: cf5e7d5ccb514ca498138b2c948ceede, type: 3}
