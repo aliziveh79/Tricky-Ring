@@ -90,10 +90,16 @@ namespace PowerUp
             return true;
         }
 
-        public bool TryHit()
+        public bool TryBlock()
         {
-            if (!ShieldActive) return false;
-            ShieldActive = false; StateChanged?.Invoke(); return true;
+            if (!ShieldActive)
+            {
+                return false;
+            }
+
+            ShieldActive = false; 
+            StateChanged?.Invoke(); 
+            return true;
         }
 
         public void SetShield(bool on)
