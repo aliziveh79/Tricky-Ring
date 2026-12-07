@@ -1,0 +1,55 @@
+pluginManagement {
+    repositories {
+        **ARTIFACTORYREPOSITORY**
+        // ─── Iranian Mirrors ───────────────────────────────────────
+        maven { url = uri("https://maven.myket.ir") }
+        maven { url = uri("https://maven.devneeds.ir") }
+        maven { url = uri("https://gradle.iranrepo.ir") }
+        maven { url = uri("https://gradle.jamko.ir") }
+        maven { url = uri("https://en-mirror.ir") }
+        maven { url = uri("https://archive.ito.gov.ir/gradle/maven-plugin/") }
+
+        // ─── Chinease Mirrors (Aliyun) ─────────────────────────────────
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+
+        // ─── Official Sources (Fallback) ────────────────────────────────────
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+include ':launcher', ':unityLibrary'
+**INCLUDES**
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        **ARTIFACTORYREPOSITORY**
+
+        // ─── Iranian Mirrors ───────────────────────────────────────
+        maven { url = uri("https://maven.myket.ir") }
+        maven { url = uri("https://maven.devneeds.ir") }
+        maven { url = uri("https://gradle.iranrepo.ir") }
+        maven { url = uri("https://gradle.jamko.ir") }
+        maven { url = uri("https://en-mirror.ir") }
+        maven { url = uri("https://archive.ito.gov.ir/gradle/maven-plugin/") }
+
+        // ─── Chinease Mirrors (Aliyun) ─────────────────────────────────
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        maven { url = uri("https://maven.aliyun.com/repository/central") }
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+
+        // ─── Official Sources (Fallback) ────────────────────────────────────
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
+}
