@@ -7,16 +7,17 @@ namespace PowerUp
         public string Id;
         public Sprite Icon;
 
-        public virtual bool IsActive()
+        // TODO: this architecture is bad... I have to rethink and refactor whole of PowerUp System
+        public virtual bool IsActive(PowerUpManager manager)
         {
             return false;
         }
 
-        public virtual bool CanActivate()
+        public virtual bool CanActivate(PowerUpManager manager)
         {
             return false;
         }
 
-        public abstract void Activate();
+        public abstract void Activate(PowerUpManager manager);
     }
 }

@@ -4,21 +4,19 @@ namespace PowerUp
     [CreateAssetMenu(menuName = "PowerUps/Shield")]
     public class ShieldPowerUp : PowerUpBase
     {
-        public override bool IsActive()
+        public override bool IsActive(PowerUpManager manager)
         {
-            // TODO: check it in PowerUpManager
-            return false;
+            return manager.ShieldActive;
         }
 
-        public override bool CanActivate()
+        public override bool CanActivate(PowerUpManager manager)
         {
-            // TODO: check it in PowerUpManager
-            return false;
+            return !manager.ShieldActive;
         }
 
-        public override void Activate()
+        public override void Activate(PowerUpManager manager)
         {
-            // TODO: tell PowerUpManager to activate shield...
+            manager.SetShield(true);
         }
     }
 }

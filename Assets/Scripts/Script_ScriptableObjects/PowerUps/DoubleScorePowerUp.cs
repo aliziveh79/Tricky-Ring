@@ -1,3 +1,4 @@
+using PowerUp;
 using UnityEngine;
 
 namespace PowerUp
@@ -9,21 +10,19 @@ namespace PowerUp
 
         public float Duration = 10f;
 
-        public override bool CanActivate()
+        public override bool CanActivate(PowerUpManager manager)
         {
-            // TODO: check it in PowerUpManager
-            return false;
+            return manager.ScoreMultiplier == 1;
         }
 
-        public override bool IsActive()
+        public override bool IsActive(PowerUpManager manager)
         {
-            // TODO: check it in PowerUpManager
-            return false;
+            return manager.ScoreMultiplier > 1;
         }
 
-        public override void Activate()
+        public override void Activate(PowerUpManager manager)
         {
-            // TODO: tell PowerUpManager to start score multiplier...
+            manager.StartScoreMultiplier(Multiplier, Duration);
         }
     }
 }

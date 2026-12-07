@@ -5,7 +5,7 @@ namespace PowerUp
     [CreateAssetMenu(menuName = "PowerUps/Clear Threats")]
     public class ClearThreatsPowerUp : PowerUpBase
     {
-        public override void Activate()
+        public override void Activate(PowerUpManager manager)
         {
             /*
              * I dont know what approach is best here... Telling the PowerUpManager to clear threats OR telling the ObstacleManager to clear threats.
@@ -15,6 +15,7 @@ namespace PowerUp
              */
 
             // TODO: tell PowerUpManager to clear threats...
+            manager.ClearThreats();
         }
     }
 }
