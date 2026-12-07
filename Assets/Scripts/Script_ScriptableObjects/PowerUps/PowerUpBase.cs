@@ -1,19 +1,22 @@
 using UnityEngine;
 
-public abstract class PowerUpBase : ScriptableObject
+namespace PowerUp
 {
-    public string Id;
-    public Sprite Icon;
-
-    public virtual bool IsActive()
+    public abstract class PowerUpBase : ScriptableObject
     {
-        return false;
-    }
+        public string Id;
+        public Sprite Icon;
 
-    public virtual bool CanActivate()
-    {
-        return false;
-    }
+        public virtual bool IsActive()
+        {
+            return false;
+        }
 
-    public abstract void Activate();
+        public virtual bool CanActivate()
+        {
+            return false;
+        }
+
+        public abstract void Activate();
+    }
 }

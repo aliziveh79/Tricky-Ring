@@ -1,27 +1,29 @@
-
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "PowerUps/Double Score")]
-public class DoubleScorePowerUp : PowerUpBase
+namespace PowerUp
 {
-    public int Multiplier = 2;
-
-    public float Duration = 10f;
-    
-    public override bool CanActivate()
+    [CreateAssetMenu(menuName = "PowerUps/Double Score")]
+    public class DoubleScorePowerUp : PowerUpBase
     {
-        // TODO: check it in PowerUpManager
-        return false;
-    }
+        public int Multiplier = 2;
 
-    public override bool IsActive()
-    {
-        // TODO: check it in PowerUpManager
-        return false;
-    }
+        public float Duration = 10f;
 
-    public override void Activate()
-    {
-        // TODO: tell PowerUpManager to start score multiplier...
+        public override bool CanActivate()
+        {
+            // TODO: check it in PowerUpManager
+            return false;
+        }
+
+        public override bool IsActive()
+        {
+            // TODO: check it in PowerUpManager
+            return false;
+        }
+
+        public override void Activate()
+        {
+            // TODO: tell PowerUpManager to start score multiplier...
+        }
     }
 }

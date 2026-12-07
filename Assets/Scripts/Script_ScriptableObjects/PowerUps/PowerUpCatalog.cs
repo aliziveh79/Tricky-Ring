@@ -1,20 +1,22 @@
-
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "PowerUps/Catalog")]
-public class PowerUpCatalog : ScriptableObject
+namespace PowerUp
 {
-    public PowerUpBase[] Items;
-
-    public PowerUpBase Get(string id)
+    [CreateAssetMenu(menuName = "PowerUps/Catalog")]
+    public class PowerUpCatalog : ScriptableObject
     {
-        for(int i=0; i<Items.Length; ++i)
+        public PowerUpBase[] Items;
+
+        public PowerUpBase Get(string id)
         {
-            if (Items[i].Id == id)
+            for (int i = 0; i < Items.Length; ++i)
             {
-                return Items[i];
+                if (Items[i].Id == id)
+                {
+                    return Items[i];
+                }
             }
+            return null;
         }
-        return null;
     }
 }
