@@ -117,5 +117,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   catalog: {fileID: 11400000, guid: 3af4b4f97ed8fed42ae66f816ceaea87, type: 2}
   manager: {fileID: 0}
-  buttonPrefab: {fileID: 8677137331920309244, guid: 15bcb56b7325cfe449e86b3ef19f43ce, type: 3}
+  buttonPrefab: {fileID: 7590760711351325847, guid: 15bcb56b7325cfe449e86b3ef19f43ce, type: 3}
   container: {fileID: 1129171788655982158}
